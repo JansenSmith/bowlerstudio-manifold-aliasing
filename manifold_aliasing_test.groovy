@@ -2,7 +2,7 @@ import com.neuronrobotics.bowlerstudio.scripting.ScriptingEngine
 import eu.mihosoft.vrl.v3d.*
 
 // =========================================================================
-// A/B/D study: three HueForge STLs + admesh as a rescue tool
+// A/B/C study: three HueForge STLs + admesh as a rescue tool
 // =========================================================================
 //
 // See README.md for full context. Brief recap:
@@ -18,16 +18,24 @@ import eu.mihosoft.vrl.v3d.*
 //                                    changed. admesh reports 0 disconnected
 //                                    facets. Manifold. Loads cleanly.
 //
-//   D) bisonCouche_admesh_fix.stl    admesh -fudvb run on A. Same triangle
-//                                    base as A + 4 facets added during
-//                                    repair + 4 normals reversed. Manifold.
-//                                    Loads cleanly.
+//   C) bisonCouche_admesh_fix.stl    admesh-repaired version of A. The
+//                                    exact command:
+//
+//                                      admesh -fudvb \
+//                                          bisonCouche_admesh_fix.stl \
+//                                          bisonCouche_aliased.stl
+//
+//                                    Flags: -f fill-holes, -u remove-
+//                                    unconnected, -d normal-directions,
+//                                    -v normal-values, -b NAME write-
+//                                    binary-stl. admesh added 4 facets,
+//                                    reversed 4. Manifold. Loads cleanly.
 //
 // Press Run. The script fetches each STL via the same downloadSTL factory
 // used by production art-pipeline scripts, catches A's exception so all
 // three outcomes appear, and prints a summary.
 //
-// Expected: A reported as NOT_MANIFOLD, B and D loaded with their dimensions.
+// Expected: A reported as NOT_MANIFOLD, B and C loaded with their dimensions.
 //
 // Note on caching: downloadSTL.groovy resolves a URL via
 //   File foo = DownloadManager.download("0.1.0", url, 16L, "~/bin", fileName, fileName)
@@ -47,7 +55,7 @@ String releaseBase = "https://github.com/JansenSmith/ArtPieceSTLs/releases/downl
 def testCases = [
 	[label: "A (HF raw, min_detail=0.3, ALIASED)", filename: "bisonCouche_aliased.stl",       expect: "FAIL"],
 	[label: "B (HF raw, min_detail=0.2, clean)",   filename: "bisonCouche_Front_242x175.stl", expect: "PASS"],
-	[label: "D (admesh-repaired A)",               filename: "bisonCouche_admesh_fix.stl",    expect: "PASS"],
+	[label: "C (admesh-repaired A: admesh -fudvb bisonCouche_admesh_fix.stl bisonCouche_aliased.stl)", filename: "bisonCouche_admesh_fix.stl", expect: "PASS"],
 ]
 
 println ""
@@ -98,5 +106,6 @@ results.each { r ->
 	println String.format("  %-50s  expected=%s  actual=%s  (%s)", r.label, r.expected, r.actual, r.matches)
 }
 println ""
-println "Expected: A fails (non-manifold), B and D pass."
+println "Expected: A fails (non-manifold), B and C pass."
+println "C was produced from A via: admesh -fudvb bisonCouche_admesh_fix.stl bisonCouche_aliased.stl"
 println "See README.md for full context."
