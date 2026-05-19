@@ -10,13 +10,13 @@ This repo shows three STLs derived from the same HueForge project, demonstrates 
 
 ## The three files
 
-All three are on the `JansenSmith/ArtPieceSTLs` release tag `1.0.0`. The HueForge source is a litho of "Bison couché retournant la tête" from the 1906 Cartailhac & Breuil Altamira atlas.
+All three are on the [`JansenSmith/ArtPieceSTLs` release tag `1.0.0`](https://github.com/JansenSmith/ArtPieceSTLs/releases/tag/1.0.0). The HueForge source is a litho of "Bison couché retournant la tête" from the 1906 Cartailhac & Breuil Altamira atlas.
 
 | asset | provenance | `admesh -fudv` report | BowlerStudio result |
 |---|---|---|---|
-| **A** `bisonCouche_aliased.stl` | HueForge raw export, `min_detail = 0.3` | 6 disconnected facets, 4 wrongly-oriented normals, 1 part, positive volume | NOT_MANIFOLD |
-| **B** `bisonCouche_Front_242x175.stl` | HueForge raw export, `min_detail = 0.2` (same project as A, only this setting changed) | 0 disconnected facets, 0 holes | loads cleanly |
-| **C** `bisonCouche_admesh_fix.stl` | admesh-repaired version of **A** (see "The Fix" below) | 0 disconnected facets after repair | loads cleanly |
+| **A** [`bisonCouche_aliased.stl`](https://github.com/JansenSmith/ArtPieceSTLs/releases/download/1.0.0/bisonCouche_aliased.stl) | HueForge raw export, `min_detail = 0.3` | 6 disconnected facets, 4 wrongly-oriented normals, 1 part, positive volume | NOT_MANIFOLD |
+| **B** [`bisonCouche_Front_242x175.stl`](https://github.com/JansenSmith/ArtPieceSTLs/releases/download/1.0.0/bisonCouche_Front_242x175.stl) | HueForge raw export, `min_detail = 0.2` (same project as A, only this setting changed) | 0 disconnected facets, 0 holes | loads cleanly |
+| **C** [`bisonCouche_admesh_fix.stl`](https://github.com/JansenSmith/ArtPieceSTLs/releases/download/1.0.0/bisonCouche_admesh_fix.stl) | admesh-repaired version of **A** (see "The Fix" below) | 0 disconnected facets after repair | loads cleanly |
 
 ## The HueForge `min_detail` parameter
 
