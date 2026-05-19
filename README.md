@@ -10,7 +10,7 @@ This repo shows three STLs derived from the same HueForge project, demonstrates 
 
 ## The three files
 
-All three are on the [`JansenSmith/ArtPieceSTLs` release tag `1.0.0`](https://github.com/JansenSmith/ArtPieceSTLs/releases/tag/1.0.0). The HueForge source is a litho of "Bison couché retournant la tête" from the 1906 Cartailhac & Breuil Altamira atlas.
+All three are on the [`JansenSmith/ArtPieceSTLs`](https://github.com/JansenSmith/ArtPieceSTLs) release tag [`1.0.0`](https://github.com/JansenSmith/ArtPieceSTLs/releases/tag/1.0.0). The HueForge source is a litho of "Bison couché retournant la tête" from the 1906 Cartailhac & Breuil Altamira atlas.
 
 | asset | provenance | `admesh -fudv` report | BowlerStudio result |
 |---|---|---|---|
